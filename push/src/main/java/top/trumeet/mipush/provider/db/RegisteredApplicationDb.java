@@ -19,10 +19,6 @@ import top.trumeet.common.utils.Utils;
 import top.trumeet.mipush.provider.gen.db.RegisteredApplicationDao;
 import top.trumeet.mipush.provider.entities.RegisteredApplication;
 
-/**
- * Created by Trumeet on 2017/12/23.
- */
-
 public class RegisteredApplicationDb {
 
     @NonNull
@@ -47,7 +43,7 @@ public class RegisteredApplicationDb {
     }
 
     private static @NonNull RegisteredApplication create(String pkg) {
-        // TODO: Configurable defaults; use null for optional and global options?
+        // TODO: these defaults should be configurable; null means "use the global option"
         RegisteredApplication registeredApplication =
                 new RegisteredApplication(null
                         , pkg

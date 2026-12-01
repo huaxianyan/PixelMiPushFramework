@@ -2,9 +2,6 @@ package top.trumeet.common.cache;
 
 import androidx.collection.LruCache;
 
-/**
- * @author zts
- */
 abstract class AbstractCacheAspect<T> {
     private LruCache<String, T> cache;
 

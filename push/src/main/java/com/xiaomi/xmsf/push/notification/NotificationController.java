@@ -45,11 +45,6 @@ import top.trumeet.mipushframework.main.AdvancedSettingsPage;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 
-/**
- * @author Trumeet
- * @date 2018/1/25
- */
-
 public class NotificationController {
     private static final Logger logger = XLog.tag("NotificationController").build();
 
@@ -112,7 +107,7 @@ public class NotificationController {
 
         notificationBuilder.setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN);
 
-        //for VERSION < Oero
+        // Pre-O has no channels, so defaults and priority still decide the alert behavior
         notificationBuilder.setDefaults(Notification.DEFAULT_ALL);
         notificationBuilder.setPriority(Notification.PRIORITY_HIGH);
 
@@ -128,7 +123,6 @@ public class NotificationController {
         String channelId = custom.borrowChannelId(null);
         if (TextUtils.isEmpty(channelId) ||
                 getNotificationManagerEx().getNotificationChannel(packageName, channelId) == null) {
-            // Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
             NotificationChannelManager.registerChannelIfNeeded(context, metaInfo, packageName);
             channelId = NotificationChannelManager.getChannelId(metaInfo, packageName);
         }
@@ -154,7 +148,6 @@ public class NotificationController {
         extras.putString("target_package", packageName);
         notificationBuilder.addExtras(extras);
 
-        // Set small icon
         processIcon(context, packageName, notificationBuilder);
 
         CustomConfiguration configuration = XMPushUtils.getConfiguration(metaInfo);
@@ -422,7 +415,6 @@ public class NotificationController {
         // Set the Activity to start in a new, empty task
         notifyIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        // Create the PendingIntent
         PendingIntent notifyPendingIntent = PendingIntent.getActivity(
                 context, 0, notifyIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE

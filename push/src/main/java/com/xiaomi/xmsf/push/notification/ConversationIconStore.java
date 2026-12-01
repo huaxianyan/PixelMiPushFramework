@@ -11,11 +11,13 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * 保存每个头像地址最近一次成功下载的图片。
+ * Keeps the most recent successfully downloaded image for each avatar URL.
  *
- * <p>通知头像来自网络，抓取失败时框架原本只能放弃。这里按地址哈希落盘，失败时取回上一次
- * 成功的结果，避免同一会话因为一次网络问题长期没有头像。文件只在成功下载后写入，
- * 超过 {@link #MAX_AGE_MS} 未更新的条目在下次写入时清理。
+ * <p>Notification avatars come from the network and the framework could otherwise only give up when
+ * a fetch failed. Storing them here under a hash of the address lets a failed fetch fall back to the
+ * previous successful result, so a single network problem does not leave a conversation without an
+ * avatar for a long time. Files are written only after a successful download, and entries not
+ * refreshed within {@link #MAX_AGE_MS} are removed on the next write.
  */
 final class ConversationIconStore {
 

@@ -6,10 +6,6 @@ import android.content.Intent;
 import android.content.ServiceConnection;
 import android.os.IBinder;
 
-/**
- * Created by Trumeet on 2017/12/29.
- */
-
 public class ServiceRunningChecker {
     public static boolean isServiceRunning (Context context, Class<?> service) {
         try {

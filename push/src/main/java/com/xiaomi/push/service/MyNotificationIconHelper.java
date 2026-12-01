@@ -96,8 +96,9 @@ public class MyNotificationIconHelper {
     }
 
     /**
-     * 头像 CDN 偶尔返回 502 或 503，稍后重试通常就能拿到图片。只对服务端错误重试，
-     * 连接失败和 4xx 直接放弃，避免把通知构建拖长。
+     * The avatar CDN occasionally answers 502 or 503, and a retry a moment later usually returns the
+     * image. Only server errors are retried; connection failures and 4xx give up immediately so
+     * building the notification is not held up.
      */
     private static GetDataResult getDataFromUrl(String urlStr, int maxDownloadBytes) {
         for (int attempt = 1; ; attempt++) {

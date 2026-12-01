@@ -21,12 +21,6 @@ import java.lang.annotation.Target;
 
 import top.trumeet.common.utils.Utils;
 
-/**
- * Created by Trumeet on 2017/8/26.
- * App event model
- * @author Trumeet
- */
-
 @Entity
 public class Event {
     public @Nullable XmPushActionContainer getContainer() {
@@ -63,7 +57,6 @@ public class Event {
         int MultiConnectionBroadcast = 11;
         int MultiConnectionResult = 12;
 
-        // 和上面的重复（
         int Registration = REGISTER;
         int UnRegistration = 20;
 
@@ -76,53 +69,27 @@ public class Event {
     @Target({ElementType.PARAMETER, ElementType.TYPE,
             ElementType.FIELD, ElementType.METHOD})
     public @interface ResultType {
-        /**
-         * Allowed
-         */
         int OK = 0;
-
-        /**
-         * Deny because push is disabled by user
-         */
         int DENY_DISABLED = 1;
-
-        /**
-         * User denied
-         */
         int DENY_USER = 2;
     }
 
-    /**
-     * Id
-     */
     @Id
     private Long id;
 
-    /**
-     * Package name
-     */
     @Property(nameInDb = "pkg")
     @NotNull
     private String pkg;
 
-    /**
-     * Event type
-     */
     @Property(nameInDb = "type")
     @Type
     @NotNull
     private int type;
 
-    /**
-     * Event date time (UTC)
-     */
     @Property(nameInDb = "date")
     @NotNull
     private long date;
 
-    /**
-     * Operation result
-     */
     @Property(nameInDb = "result")
     @ResultType
     private int result;

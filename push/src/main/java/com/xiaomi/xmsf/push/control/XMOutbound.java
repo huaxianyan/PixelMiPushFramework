@@ -13,10 +13,6 @@ import com.oasisfeng.condom.kit.NullDeviceIdKit;
 
 
 
-/**
- * Created by Trumeet on 2018/1/19.
- */
-
 public class XMOutbound implements OutboundJudge {
     private final Logger logger;
     private final Context context;

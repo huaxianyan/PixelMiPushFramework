@@ -55,7 +55,7 @@ public class XMPushServiceAbility extends XMPushServiceListenerNotifier {
         });
     }
 
-    // todo: 搞清楚这里 hook 了什么，起了什么作用，要不要移到 mipush_hook 中
+    // The SDK resolves its Context through mBase, so overwriting that field puts every outbound call behind the condom filter.
     private static void condomContext(XMPushService pushService) {
         Context mBase = pushService.getBaseContext();
         JavaCalls.setField(pushService, "mBase",

@@ -19,10 +19,6 @@ import top.trumeet.common.override.ActivityManagerOverride;
 
 import static android.content.Context.ACTIVITY_SERVICE;
 
-/**
- * Created by zts1993 on 2018/2/18.
- */
-
 public class ActivityUsageStatsImpl implements ITopActivity {
     private static final String TAG = "ActivityUsageStatsImpl";
 

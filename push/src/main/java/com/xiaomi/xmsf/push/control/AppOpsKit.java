@@ -11,10 +11,6 @@ import com.oasisfeng.condom.CondomKit;
 import top.trumeet.common.override.AppOpsManagerOverride;
 import top.trumeet.common.override.ManifestOverride;
 
-/**
- * Created by Trumeet on 2018/1/19.
- */
-
 public class AppOpsKit implements CondomKit, CondomKit.SystemServiceSupplier {
     private Logger logger = XLog.tag("AppOpsKit").build();
 
@@ -40,7 +36,7 @@ public class AppOpsKit implements CondomKit, CondomKit.SystemServiceSupplier {
         public int checkOpNoThrow(int op, int uid, String packageName) {
             if (op == AppOpsManagerOverride.OP_POST_NOTIFICATION) {
                 logger.d("check post notification op: " + uid + ", " + packageName);
-                // TODO: add a option is better.
+                // Always allowed until a user-facing option for this check exists
                 return AppOpsManager.MODE_ALLOWED;
             }
             return super.checkOpNoThrow(op, uid, packageName);

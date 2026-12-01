@@ -8,10 +8,6 @@ import top.trumeet.mipush.provider.entities.Event;
 import top.trumeet.mipush.provider.event.EventType;
 import top.trumeet.common.R;
 
-/**
- * Created by Trumeet on 2018/2/7.
- */
-
 public class RegistrationType extends EventType {
     public RegistrationType(String mInfo, String pkg, byte[] payload) {
         super(Event.Type.Registration, mInfo, pkg, payload);

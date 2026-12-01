@@ -214,3 +214,10 @@ QQ 会话头像缺失已定位为手机端代理层返回 502，代理侧修复�
 - 实测：更新后 `posttimeElapsedMs` 从 `9534553` 变为 `10399422`，`airtime` 重新计时，横幅换成第二条内容；同一会话消息条数继续增长（2→3→4→9），没有丢失
 - 设备上当前为测试包 `notify-repost-test`（versionCode 1003003008），同签名覆盖安装。该改动对所有应用的通知更新生效，后续需观察其他应用的通知栏是否出现异常跳动
 - 未验证：锁屏通知与分组汇总通知（组内 >1 条）在重新发布时的表现
+
+## STATUS-056：按注释规范清理全仓库注释
+
+- 规则落定：默认不写注释，必须写时只用英文、只写原因，不复述代码。范围覆盖 push、common、mipush_hook、scripts 与 gradle 文件；`condom` 第三方库与 `common/src/main/java/android/` 的 SDK 桩代码不动
+- 删除：模板作者／日期 75 行（`Created by Trumeet`、`@author zts1993`、`@date`）、复述型 javadoc（ShellUtils 的 @param 块、Event 的字段说明等）、空 TODO 与注释掉的死代码
+- 改写：115 行中文注释改为英文，保留技术事实（XMPushService 的 hook 原理、`setConnectingTimeout` 看门狗、头像兜底等）；`@author oasisfeng` 与 `@author Inderjeet Singh` 作为第三方归属保留
+- 验证：`:push:assembleNormalDebug`、`:common:assembleDebug`、`:mipush_hook:assemble` 通过，push 模块 35 项单测通过，`scripts/test_verify_release_notes.py` 5 项通过；全仓库中文注释剩 0 行，改动文件无混合换行

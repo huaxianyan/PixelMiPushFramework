@@ -15,11 +15,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import top.trumeet.common.push.PushServiceAccessibility;
 
-/**
- * @author Trumeet
- * @date 2018/1/24
- */
-
 public class RemoveDozeActivity extends AppCompatActivity {
     private static final int RC_REQUEST = 0;
     private static final String TAG = "RemoveDozeActivity";

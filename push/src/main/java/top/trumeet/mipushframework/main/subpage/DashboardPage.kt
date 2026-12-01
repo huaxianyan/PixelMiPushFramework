@@ -116,8 +116,8 @@ fun Dashboard() {
 }
 
 /**
- * Renders a span as the two coarsest units that carry meaning: "3 天 4 小时", "19 小时 42 分",
- * "5 分" — never a bare "10 小时 0 分 0 秒".
+ * Renders a span as the two coarsest units that carry meaning: days plus hours, hours plus
+ * minutes, minutes alone, never a full day/hour/minute/second breakdown.
  */
 private fun formatDuration(context: Context, millis: Long): String {
     val seconds = (millis / 1000).coerceAtLeast(0L)

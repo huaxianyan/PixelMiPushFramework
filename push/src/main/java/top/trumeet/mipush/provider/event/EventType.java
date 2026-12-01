@@ -9,12 +9,6 @@ import com.nihility.Global;
 
 import top.trumeet.mipush.provider.entities.Event;
 
-/**
- * 喂给 {@link Event} 的详细信息。
- * 
- * Created by Trumeet on 2018/2/7.
- */
-
 public abstract class EventType {
     @Event.Type
     private int mType;

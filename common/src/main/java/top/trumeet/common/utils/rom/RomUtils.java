@@ -6,22 +6,18 @@ import androidx.annotation.RestrictTo;
 import top.trumeet.common.utils.rom.h2os.H2OSChecker;
 import top.trumeet.common.utils.rom.miui.MiuiChecker;
 
-/**
- * Created by Trumeet on 2018/4/22.
- */
-
 public class RomUtils {
-    // AOSP 及类原生（除 CM / Los）
+    // AOSP and near-AOSP builds, excluding CyanogenMod and LineageOS
     public static final int ROM_AOSP = 0;
-    // MIUI 官方（国际/中国版）、官改
+    // Official MIUI (global and China) plus modified builds
     public static final int ROM_MIUI = 1;
-    // 氢 OS
+    // HydrogenOS
     public static final int ROM_H2OS = 2;
     // CyanogenMod
     public static final int ROM_CYANOGEN_MOD = 3;
     // LineageOS
     public static final int ROM_LINEAGE_OS = 4;
-    // 未知（没有这个 case）
+    // Unknown; no code path returns this
     public static final int ROM_UNKNOWN = -1;
 
     @IntDef(value = {
@@ -36,12 +32,9 @@ public class RomUtils {
     private @interface RomType {
     }
 
-    /**
-     * 判断 ROM
-     */
     @RomType
     public static int getOs() {
-        // 先看看是不是厂商 ROM。因为类原生都类似。
+        // Check vendor ROMs first: AOSP-likes are too similar to tell apart.
         if (new MiuiChecker().check()) {
             return ROM_MIUI;
         }

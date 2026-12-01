@@ -2,11 +2,6 @@ package top.trumeet.common.utils;
 
 import androidx.annotation.NonNull;
 
-/**
- * @author Trumeet
- * @date 2018/1/30
- */
-
 public class NotificationUtils {
     public static String getChannelIdByPkg(@NonNull String packageName) {
         // update version 2

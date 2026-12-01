@@ -1,4 +1,4 @@
-// 控制器和服务程序共享的 Common Lib
+// Shared by the controller and the push service
 
 apply plugin: 'com.android.library'
 

@@ -8,10 +8,6 @@ import androidx.appcompat.app.AlertDialog;
 
 import androidx.appcompat.R;
 
-/**
- * Created by Trumeet on 2017/12/30.
- */
-
 public class LinkAlertDialog extends AlertDialog {
     protected LinkAlertDialog(Context context) {
         super(context);

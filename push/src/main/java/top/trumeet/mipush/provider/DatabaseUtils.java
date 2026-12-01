@@ -10,10 +10,6 @@ import top.trumeet.mipush.provider.gen.db.DaoSession;
 import top.trumeet.mipush.provider.gen.db.EventDao;
 import top.trumeet.mipush.provider.gen.db.RegisteredApplicationDao;
 
-/**
- * Created by Trumeet on 2017/12/23.
- */
-
 public class DatabaseUtils {
     public static DaoSession daoSession;
     public static void init (Context context) {

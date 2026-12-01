@@ -68,11 +68,6 @@ import top.trumeet.common.utils.Utils;
 import top.trumeet.mipush.provider.db.RegisteredApplicationDb;
 import top.trumeet.mipush.provider.entities.RegisteredApplication;
 
-/**
- * @author zts1993
- * @date 2018/2/8
- */
-
 public class MyMIPushNotificationHelper {
     public static final String CLASS_NAME_PUSH_MESSAGE_HANDLER = "com.xiaomi.mipush.sdk.PushMessageHandler";
     private static Logger logger = XLog.tag("MyNotificationHelper").build();
@@ -361,7 +356,6 @@ public class MyMIPushNotificationHelper {
     }
 
     private static void addShortcutToEnableMessagingStyle(Context context, XmPushActionContainer container, Context pkgCtx, String packageName, Person group, NotificationCompat.Builder notificationBuilder) {
-        // if (Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
         try {
             String key = group.getKey() != null ? group.getKey() : group.getName().toString();
             Intent intent = getIntentForMessagingStyle(context, container, packageName);
@@ -541,7 +535,6 @@ public class MyMIPushNotificationHelper {
             return null;
         }
 
-        //Jump web
         String urlJump = null;
         if (!TextUtils.isEmpty(metaInfo.url)) {
             urlJump = metaInfo.url;
@@ -646,7 +639,6 @@ public class MyMIPushNotificationHelper {
                     String protocol = new URL(tmp).getProtocol();
                     if (!"http".equals(protocol)) {
                         if (!"https".equals(protocol)) {
-                            //why ?
                         }
                     }
                     Intent intent2 = new Intent("android.intent.action.VIEW");
@@ -664,8 +656,6 @@ public class MyMIPushNotificationHelper {
         if (intent != null) {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             if (context.getPackageManager().resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY) != null) {
-                //TODO fixit
-
                 //we don't have RegSecret we cannot decode push action
 
                 if (inFetchIntentBlackList(pkgName)) {
@@ -679,12 +669,6 @@ public class MyMIPushNotificationHelper {
         return null;
     }
 
-    /**
-     * tmp black list
-     *
-     * @param pkg package name
-     * @return is in black list
-     */
     private static boolean inFetchIntentBlackList(String pkg) {
         if (pkg.contains("youku")) {
             return true;

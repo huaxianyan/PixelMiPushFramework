@@ -38,12 +38,6 @@ import java.util.Objects;
 
 import top.trumeet.common.Constants;
 
-/**
- * Created by Trumeet on 2017/8/25.
- *
- * @author Trumeet
- */
-
 @SuppressLint("WrongConstant")
 public class PushControllerUtils {
     private static Logger logger = XLog.tag(PushControllerUtils.class.getSimpleName()).build();

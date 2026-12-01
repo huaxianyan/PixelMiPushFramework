@@ -6,11 +6,6 @@ import android.content.Intent;
 
 import com.xiaomi.push.service.ClientEventDispatcher;
 
-/**
- * Created by Trumeet on 2017/8/25.
- * @author Trumeet
- */
-
 public class BootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {

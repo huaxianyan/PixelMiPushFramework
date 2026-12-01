@@ -7,12 +7,6 @@ import androidx.annotation.Nullable;
 import top.trumeet.mipush.provider.entities.Event;
 import top.trumeet.mipush.provider.event.EventType;
 
-/**
- * 对应 {@link top.trumeet.common.event.Event.Type#SendMessage}
- *
- * Created by Trumeet on 2018/2/7.
- */
-
 public class UnknownType extends EventType {
 
     public UnknownType(int mType, String mInfo, String pkg, byte[] payload) {

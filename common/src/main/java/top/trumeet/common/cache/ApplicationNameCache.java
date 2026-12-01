@@ -7,9 +7,6 @@ import android.content.res.Resources;
 import androidx.annotation.Nullable;
 import androidx.collection.LruCache;
 
-/**
- * @author zts
- */
 public class ApplicationNameCache {
     private volatile static ApplicationNameCache cache = null;
     private final LruCache<String, CharSequence> cacheInstance;

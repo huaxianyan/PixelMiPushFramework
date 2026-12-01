@@ -9,9 +9,6 @@ import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
-/**
- * Created by Trumeet on 2017/12/30.
- */
 public class UtilsTest {
     private Context appContext;
 

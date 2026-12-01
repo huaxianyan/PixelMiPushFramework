@@ -11,11 +11,6 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Created by Trumeet on 2017/12/29.
- * 操作 Provider 的 Util
- */
-
 public class DatabaseUtils {
     public static final String KEY_ID = "_id";
 

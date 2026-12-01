@@ -10,10 +10,6 @@ import com.xiaomi.xmsf.utils.ConvertUtils;
 import top.trumeet.mipush.provider.entities.Event;
 import top.trumeet.mipush.provider.event.EventType;
 
-/**
- * Created by Trumeet on 2018/2/7.
- */
-
 public class TypeFactory {
     public static EventType createForStore(XmPushActionContainer buildContainer) {
         String pkg = buildContainer.packageName;

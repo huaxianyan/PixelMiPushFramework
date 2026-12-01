@@ -8,10 +8,6 @@ import java.util.Map;
 
 import top.trumeet.common.utils.rom.RomChecker;
 
-/**
- * Created by Trumeet on 2018/4/22.
- */
-
 public class MiuiChecker implements RomChecker {
     private static final String TAG = "MiuiChecker";
 

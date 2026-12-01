@@ -6,20 +6,25 @@ import com.nihility.service.XMPushServiceListener.ConnectionStatus;
 import com.xiaomi.push.service.XMPushService;
 
 /**
- * 把 SDK 自带、却从未被启动的「连接超时」看门狗接回去。
+ * Arms the SDK's own connecting-timeout watchdog, which the SDK ships but never starts.
  *
- * <p>{@link XMPushService#setConnectingTimeout()} 是 SDK 设计好的机制：进入 connecting 后 15 秒
- * 仍未完成握手，就 {@code disconnect(ERROR_CONNECTIING_TIMEOUT, null)}，把状态机放回 disconnected，
- * 并通过 reason 18 触发接入点惩罚（换 IP），随后由 reconnectionFailed 重新排一次连接。
- * {@code Connection.setConnectionStatus} 在转为 connected／disconnected 时会 {@code removeJobs(10)} 取消它，
- * 说明这是一个完整闭环——但整个 SDK 里没有任何一处调用 setConnectingTimeout()，看门狗从未被装上。
+ * <p>{@link XMPushService#setConnectingTimeout()} is a mechanism the SDK already designed: 15 seconds
+ * after entering connecting without completing the handshake it calls
+ * {@code disconnect(ERROR_CONNECTIING_TIMEOUT, null)}, putting the state machine back into
+ * disconnected and triggering the access point penalty (IP switch) through reason 18, after which
+ * reconnectionFailed schedules one more connection. {@code Connection.setConnectionStatus} cancels
+ * the watchdog with {@code removeJobs(10)} whenever the status turns connected or disconnected, so
+ * the loop is complete — yet nothing in the whole SDK ever calls setConnectingTimeout(), so the
+ * watchdog was never armed.
  *
- * <p>后果是 connecting 可以无限期停留：{@code XMPushService.connect()} 以
- * 「try to connect while connecting.」丢弃后续全部重连，{@code networkChanged()} 也因为
- * {@code !isConnecting()} 不再触发重连，直到 TCP 层自己报错。真机日志里出现过 1 小时 52 分的僵死。
+ * <p>The consequence is that connecting can stay forever: {@code XMPushService.connect()} discards
+ * every later reconnect with "try to connect while connecting.", and {@code networkChanged()} no
+ * longer triggers a reconnect either because of {@code !isConnecting()}, until TCP reports an error
+ * on its own. Device logs have shown a stall of 1 hour 52 minutes.
  *
- * <p>连接状态进入 connecting 的位置只有一处（{@code SocketConnection.connect()} 调
- * {@code setConnectionStatus(0, 0, null)}），所以在这里按状态变化重新武装看门狗即可覆盖每一次连接尝试。
+ * <p>The connection status enters connecting in exactly one place ({@code SocketConnection.connect()}
+ * calls {@code setConnectionStatus(0, 0, null)}), so re-arming the watchdog here on every status
+ * change covers every connection attempt.
  */
 public class ConnectingTimeoutAbility implements XMPushServiceListener {
     private static final Logger logger = XLog.tag(ConnectingTimeoutAbility.class.getSimpleName()).build();
@@ -40,7 +45,7 @@ public class ConnectingTimeoutAbility implements XMPushServiceListener {
             logger.d("arm the connecting timeout watchdog");
             pushService.setConnectingTimeout();
         } catch (Throwable e) {
-            // 本回调挂在 Connection.setConnectionStatus 的切面上，抛出去会破坏 SDK 自己的状态更新。
+            // This callback sits on a Connection.setConnectionStatus advice point; throwing out of it would break the SDK's own status update.
             logger.e("cannot arm the connecting timeout watchdog", e);
         }
     }

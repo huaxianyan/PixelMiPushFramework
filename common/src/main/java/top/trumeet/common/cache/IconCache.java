@@ -12,10 +12,6 @@ import androidx.core.graphics.drawable.IconCompat;
 
 import top.trumeet.common.utils.ImgUtils;
 
-/**
- * Author: TimothyZhang023
- * Icon Cache
- */
 public class IconCache {
 
     private volatile static IconCache cache = null;
@@ -29,7 +25,6 @@ public class IconCache {
         mIconMemoryCaches = new LruCache<>(100);
         appColorCache = new LruCache<>(100);
         bitmapCache = new LruCache<>(100);
-        //TODO check cacheSizes is correct ?
     }
 
     public Bitmap getRawIconBitmapWithoutLoader(final Context ctx, final String pkg) {

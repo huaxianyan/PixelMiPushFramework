@@ -106,8 +106,8 @@ public final class Utils {
             try {
                 Toast.makeText(context, usedString, duration).show();
             } catch (Throwable ignored) {
-                // TODO: It's a bad way to switch to main thread.
-                // Ignored service death
+                // TODO: post through a proper main-thread dispatcher; a throw here only means the
+                // service is already gone
             }
         });
     }

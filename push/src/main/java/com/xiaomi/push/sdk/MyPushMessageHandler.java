@@ -29,11 +29,6 @@ import top.trumeet.common.ita.TopActivityFactory;
 import top.trumeet.common.utils.CustomConfiguration;
 import top.trumeet.common.utils.Utils;
 
-/**
- * @author zts1993
- * @date 2018/2/9
- */
-
 public class MyPushMessageHandler extends Activity {
     private static Logger logger = XLog.tag("MyPushMessageHandler").build();
 

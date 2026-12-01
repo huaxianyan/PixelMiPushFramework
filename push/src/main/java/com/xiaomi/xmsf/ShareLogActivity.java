@@ -9,12 +9,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.xiaomi.xmsf.utils.LogUtils;
 
 
-/**
- *
- * @author Trumeet
- * @date 2017/12/29
- */
-
 public class ShareLogActivity extends AppCompatActivity {
     @Override
     public void onCreate (Bundle savedInstanceState) {

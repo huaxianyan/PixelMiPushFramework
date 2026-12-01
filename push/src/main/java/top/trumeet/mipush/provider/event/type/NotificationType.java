@@ -12,12 +12,6 @@ import top.trumeet.common.R;
 import top.trumeet.mipush.provider.entities.Event;
 import top.trumeet.mipush.provider.event.EventType;
 
-/**
- * 对应 {@link top.trumeet.common.event.Event.Type#SendMessage}
- *
- * Created by Trumeet on 2018/2/7.
- */
-
 public class NotificationType extends EventType {
     private final String mNotificationTitle;
     private final String mNotificationDetail;

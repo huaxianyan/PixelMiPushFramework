@@ -15,10 +15,6 @@ import top.trumeet.common.Constants;
 import top.trumeet.common.utils.Utils;
 
 
-/**
- * Push 配置
- * @author zts
- */
 public class ConfigCenter {
 
     public ConfigCenter() {

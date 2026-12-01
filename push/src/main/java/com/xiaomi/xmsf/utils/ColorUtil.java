@@ -8,12 +8,6 @@ import android.text.SpannableStringBuilder;
 import android.text.style.ForegroundColorSpan;
 
 
-/**
- *
- * @author Trumeet
- * @date 2018/2/18
- */
-
 public class ColorUtil {
     public static int getIconColor(Bitmap bitmap) {
         return Palette.from(bitmap)

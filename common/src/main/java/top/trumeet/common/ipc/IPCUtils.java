@@ -8,10 +8,6 @@ import android.os.IBinder;
 import androidx.annotation.NonNull;
 import android.util.Log;
 
-/**
- * Created by Trumeet on 2017/12/22.
- */
-
 public class IPCUtils {
     public static Disconnectable connectService (@NonNull Intent service,
                                                                        @NonNull final Context context,

@@ -4,9 +4,6 @@ import android.content.Context;
 
 import top.trumeet.common.ita.ITopActivity;
 
-/**
- * Created by zts1993 on 2018/2/18.
- */
 
 public class FakeImpl implements ITopActivity {
 

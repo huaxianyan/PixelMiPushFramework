@@ -11,12 +11,6 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/**
- * Created by Trumeet on 2017/7/18.
- *
- * @author Trumeet
- */
-
 public class ParseUtils {
     public static Date parseDate(String dateString) {
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss"

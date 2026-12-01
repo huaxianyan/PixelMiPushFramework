@@ -26,15 +26,12 @@ import java.lang.annotation.Target;
 import java.util.Date;
 
 /**
- * Created by Trumeet on 2017/8/26.
  * A registered application. Can 3 types: {@link Type#ALLOW}, {@link Type#DENY}
  * or {@link Type#ASK}.
  * Default is Ask: show a dialog to request push permission.
  * It will auto create using ask type when application register push.
  *
  * This entity will also save application's push permissions.
- *
- * @author Trumeet
  */
 
 @Entity

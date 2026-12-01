@@ -2,11 +2,6 @@ package top.trumeet.common;
 
 import android.content.Context;
 
-/**
- * Created by Trumeet on 2017/8/24.
- * Constants
- */
-
 public final class Constants {
     private Constants () {
         throw new UnsupportedOperationException("What are U doing");
@@ -73,7 +68,7 @@ public final class Constants {
     /**
      * Use in wizard, finish activity when user click NEXT,
      * not go next page.
-     * TODO: I18n for this button. Use "Finish" label is better.
+     * TODO: label this button "Finish" once it is localized.
      */
     public static final String EXTRA_FINISH_ON_NEXT = "top.trumeet.xmsf.EXTRA_FINISH_ON_NEXT";
 

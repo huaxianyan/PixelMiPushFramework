@@ -6,10 +6,6 @@ import android.app.usage.UsageStatsManager;
 
 import static android.os.Build.VERSION_CODES.N;
 
-/**
- * Created by Trumeet on 2018/2/5.
- */
-
 public class AppOpsManagerOverride {
 
     /** @hide Control whether an application is allowed to run in the background. */

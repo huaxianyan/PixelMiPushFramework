@@ -8,10 +8,6 @@ import top.trumeet.mipush.provider.entities.Event;
 import top.trumeet.mipush.provider.event.EventType;
 import top.trumeet.common.R;
 
-/**
- * Created by Trumeet on 2018/2/7.
- */
-
 public class CommandType extends EventType {
 
     public CommandType(String mInfo, String pkg, byte[] payload) {

@@ -13,9 +13,6 @@ import com.xiaomi.push.service.PushServiceConstants;
 
 
 
-/**
- * @author zts
- */
 public class KeepAliveReceiver extends BroadcastReceiver {
     private final Logger logger = XLog.tag(KeepAliveReceiver.class.getSimpleName()).build();
 

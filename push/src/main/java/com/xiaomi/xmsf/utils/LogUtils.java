@@ -34,12 +34,6 @@ import java.util.Locale;
 
 import top.trumeet.common.Constants;
 
-/**
- * Created by Trumeet on 2017/8/28.
- *
- * @author Trumeet
- */
-
 public class LogUtils {
     public static void init(@NonNull Context context) {
         LogConfiguration configuration = new LogConfiguration.Builder()
@@ -114,7 +108,6 @@ public class LogUtils {
             intent.putExtra(EXTRA_STREAM, fileUri);
             return intent;
         } catch (IOException | NullPointerException e) {
-            // TODO: Maybe some error are occurred?
             return null;
         }
     }

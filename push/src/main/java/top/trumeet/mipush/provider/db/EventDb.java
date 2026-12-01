@@ -29,11 +29,6 @@ import top.trumeet.mipush.provider.entities.Event;
 import top.trumeet.mipush.provider.event.EventType;
 import top.trumeet.mipush.provider.gen.db.EventDao;
 
-/**
- * @author Trumeet
- * @date 2017/12/23
- */
-
 public class EventDb {
     public static final String AUTHORITY = "top.trumeet.mipush.providers.EventProvider";
     public static final String BASE_PATH = "EVENT";

@@ -8,7 +8,6 @@ public class NotificationEventReceiver extends BroadcastReceiver
 {
     public void onReceive(Context paramContext, Intent paramIntent)
     {
-        // TODO: ???
         /*
          *  boolean bool1 = paramIntent.hasExtra("type");
     boolean bool2 = paramIntent.hasExtra("data");

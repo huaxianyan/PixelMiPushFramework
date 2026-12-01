@@ -8,7 +8,6 @@ import android.os.PowerManager;
 import top.trumeet.common.Constants;
 
 /**
- * Created by Trumeet on 2017/8/25.
  * A util class to check XMPush accessibility
  */
 

@@ -6,10 +6,6 @@ import top.trumeet.common.ita.impl.ActivityAccessibilityImpl;
 import top.trumeet.common.ita.impl.ActivityUsageStatsImpl;
 import top.trumeet.common.ita.impl.FakeImpl;
 
-/**
- * Created by zts1993 on 2018/2/18.
- */
-
 public class TopActivityFactory {
 
     public static ITopActivity newInstance(int accessMode) {

@@ -9,7 +9,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import top.trumeet.mipushframework.main.MainPage;
 
 /**
- * Created by Trumeet on 2017/8/24.
  * Wizard welcome page
  */
 

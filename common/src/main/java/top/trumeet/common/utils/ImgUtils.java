@@ -22,8 +22,6 @@ import java.util.Collections;
  * https://www.cnblogs.com/Imageshop/p/3307308.html
  * AND
  * http://imagej.net/Auto_Threshold
- *
- * @author zts
  */
 public class ImgUtils {
 
@@ -104,7 +102,7 @@ public class ImgUtils {
 
         trimImgToCircle(Color.TRANSPARENT, width, height, pixels, 0);
 
-        //todo use bwareaopen
+        // TODO: use bwareaopen
         denoiseWhitePoint(width, height, pixels, 3);
 
         return cropTransparent(width, height, pixels);
@@ -252,7 +250,7 @@ public class ImgUtils {
     }
 
     private static boolean isDimodal(double[] histogram) {
-        // 对直方图的峰进行计数，只有峰数位2才为双峰
+        // Bimodal requires exactly two peaks in the histogram
         int count = 0;
         for (int i = 1; i < (NUM_256 - 1); i++) {
             if (histogram[i - 1] < histogram[i] && histogram[i + 1] < histogram[i]) {
@@ -353,7 +351,7 @@ public class ImgUtils {
                 return -1;
             }
         }
-        // 阈值极为两峰之间的最小值
+        // The threshold is the minimum between the two peaks
         boolean peakFound = false;
         for (y = 1; y < (NUM_256 - 1); y++) {
             if (histgramcc[y - 1] < histgramcc[y] && histgramcc[y + 1] < histgramcc[y]) {

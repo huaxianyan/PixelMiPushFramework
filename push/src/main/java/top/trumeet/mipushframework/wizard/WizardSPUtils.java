@@ -13,9 +13,7 @@ import top.trumeet.common.Constants;
 import top.trumeet.mipushframework.main.MainPage;
 
 /**
- * Created by Trumeet on 2017/8/24.
  * A util store Wizard info to SP
- * @author Trumeet
  */
 
 final class WizardSPUtils {
