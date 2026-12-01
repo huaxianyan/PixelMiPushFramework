@@ -116,6 +116,7 @@ public class NotificationController {
         notificationBuilder.setDefaults(Notification.DEFAULT_ALL);
         notificationBuilder.setPriority(Notification.PRIORITY_HIGH);
 
+        repostIfActive(packageName, notificationId);
         Notification notification = notify(context, notificationId, packageName, notificationBuilder, metaInfo);
 
         updateSummaryNotification(context, metaInfo, packageName, notification.getGroup());
@@ -132,6 +133,17 @@ public class NotificationController {
             channelId = NotificationChannelManager.getChannelId(metaInfo, packageName);
         }
         return channelId;
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    private static void repostIfActive(String packageName, int notificationId) {
+        String tag = getNotificationTag(packageName);
+        for (StatusBarNotification active : getNotificationManagerEx().getActiveNotifications(packageName)) {
+            if (active.getId() == notificationId && TextUtils.equals(active.getTag(), tag)) {
+                getNotificationManagerEx().cancel(packageName, tag, notificationId);
+                return;
+            }
+        }
     }
 
     private static Notification notify(
