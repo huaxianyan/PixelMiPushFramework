@@ -228,3 +228,14 @@ QQ 会话头像缺失已定位为手机端代理层返回 502，代理侧修复�
 - 内容为三项修复：Android 17 上连续消息的横幅不刷新（STATUS-055）、头像下载失败时复用上次副本、CDN 返回 5xx 时重试 3 次（STATUS-053、STATUS-054）；同版包含全仓库注释整理（STATUS-056），属内部改动，未写入发布说明
 - 附件为 `PixelMiPushFramework-normal-1.2.1.apk`、`PixelMiPushFramework-vc105-1.2.1.apk` 及各自 `.sha256`。下载复核：两份哈希均通过校验；normal 为 `com.xiaomi.xmsf` / 1003003009 / 1.2.1，vc105 为 105 / 1.2.1；两者均为 arm64-v8a、armeabi-v7a、x86、x86_64，targetSdk 37，证书 SHA-256 `6c15d79098eea9e0b2d01ec35bd26fff8d0ae255f435fd077ec5fbf1985031f2`，与构建信息一致
 - versionCode 由 1003003008 递增为 1003003009，包名、SDK 与长期签名不变。正式附件尚未装机验收，设备上仍是测试包 `notify-repost-test`
+
+## STATUS-058：修正重新发布时机，并做成可选开关
+
+- 现象：早晨解锁后拉开通知栏，通知会自己消失，不止一次。设备未连接，本轮只有静态审查与代码验证
+- 原因：STATUS-055 的重新发布在 `publish` 开头就 cancel，之后还要经过图标处理、大头像下载（连接 8 秒／读取 20 秒超时、5xx 重试 3 次）、解码与 `build()` 才 notify。这段窗口里通知已从系统移除；构建抛异常时异常被 executor 记录后丢弃，通知永久消失。亮屏会触发保活重连（`KeepAliveReceiver`），夜间积压的消息在解锁时集中到达，每条都对同一会话执行一次 cancel
+- AOSP 依据：`SystemUI/.../collection/coordinator/HeadsUpCoordinator.kt` 的 `handlePostedEntry` 在 `isHeadsUpAlready` 为真时只调用 `updateNotification(key, pinnedStatus)`，不重新绑定横幅视图；`shouldHunAgain` 只决定要不要弹，不决定弹哪份内容。因此不 cancel 无法刷新横幅，`setOnlyAlertOnce`、`when` 与 `groupAlertBehavior` 都绕不开
+- 修复：`repostIfChanged` 移到 `notify()` 内 `build()` 之后、发布之前；只有标题、正文、`when` 或会话消息条数变化时才 cancel；分组汇总由调用方显式标记排除，不再依赖 `FLAG_GROUP_SUMMARY` 是否置位
+- 失败兜底：`notify` 抛异常时用被取消的旧通知重新发布一次，避免留下「已取消且未重建」的通知；判据改用 `getCharSequence` 以免 Spanned 文本被判为相同；`findActiveNotification` 补上 tag 校验并去掉在 release 下失效的 `assert`
+- 四路并行审查（逻辑边界、并发、开关链路、回归）结论已并入。未处理项：同一 `(tag, id)` 的读－改－写仍未串行化，并发下后写者可能覆盖先写者的消息，属既有缺陷
+- 新增开关 `RepostNotificationOnUpdate`，入口在高级设置的「更新通知时重新发布」，默认开启。关闭后沿用系统原版行为，横幅在已显示时不会刷新
+- 验证：`:push:assembleNormalDebug` 与 35 项单测通过。设备未连接，取消窗口与横幅刷新均未在真机上复测

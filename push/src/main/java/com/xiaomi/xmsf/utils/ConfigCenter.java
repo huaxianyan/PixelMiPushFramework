@@ -75,6 +75,10 @@ public class ConfigCenter {
         return getSharedPreferences(Utils.getApplication()).getBoolean("StartForegroundService", false);
     }
 
+    public boolean isRepostNotificationOnUpdate() {
+        return getSharedPreferences(Utils.getApplication()).getBoolean("RepostNotificationOnUpdate", true);
+    }
+
     public void loadConfigurations(Context context) {
         Configurations.getInstance().init(context,
                 Global.ConfigCenter().getConfigurationDirectory(context));

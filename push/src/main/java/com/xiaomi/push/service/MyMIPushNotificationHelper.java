@@ -178,9 +178,13 @@ public class MyMIPushNotificationHelper {
 
     private static Notification findActiveNotification(String packageName, int notificationId) {
         StatusBarNotification[] notifications = getNotificationManagerEx().getActiveNotifications(packageName);
-        assert notifications != null;
+        if (notifications == null) {
+            return null;
+        }
+        String tag = getNotificationTag(packageName);
         for (StatusBarNotification notification : notifications) {
-            if (notification.getId() == notificationId) {
+            if (notification != null && notification.getId() == notificationId
+                    && TextUtils.equals(notification.getTag(), tag)) {
                 return notification.getNotification();
             }
         }

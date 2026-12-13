@@ -72,6 +72,8 @@
     <string name="settings_show_all_events">Display all events</string>
     <string name="settings_start_foreground_service">Keep MiPush alive</string>
     <string name="settings_start_foreground_service_summary">show a foreground notification to keep alive, you can hide it by disable notification channel</string>
+    <string name="settings_repost_notification_on_update">Repost notifications on update</string>
+    <string name="settings_repost_notification_on_update_summary">Repost so an open banner switches to the newest message; disable to keep the system behavior</string>
 
 
 

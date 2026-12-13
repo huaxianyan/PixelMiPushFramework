@@ -107,6 +107,12 @@ fun ConfigurationsBlock() {
             SettingUtils.startMiPushServiceAsForegroundService(context)
         }
         SettingsItem(
+            title = stringResource(R.string.settings_repost_notification_on_update),
+            summary = stringResource(R.string.settings_repost_notification_on_update_summary),
+            key = "RepostNotificationOnUpdate",
+            defaultValue = true,
+        )
+        SettingsItem(
             title = stringResource(R.string.pref_title_access_mode),
             summary = stringResource(R.string.pref_summary_access_mode),
             key = "AccessMode",

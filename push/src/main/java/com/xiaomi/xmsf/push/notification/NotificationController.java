@@ -77,7 +77,7 @@ public class NotificationController {
         builder.setCategory(Notification.CATEGORY_EVENT)
                 .setGroupSummary(true)
                 .setGroup(groupId);
-        notify(context, groupId.hashCode(), packageName, builder, metaInfo);
+        notify(context, groupId.hashCode(), packageName, builder, metaInfo, true);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.M)
@@ -111,8 +111,7 @@ public class NotificationController {
         notificationBuilder.setDefaults(Notification.DEFAULT_ALL);
         notificationBuilder.setPriority(Notification.PRIORITY_HIGH);
 
-        repostIfActive(packageName, notificationId);
-        Notification notification = notify(context, notificationId, packageName, notificationBuilder, metaInfo);
+        Notification notification = notify(context, notificationId, packageName, notificationBuilder, metaInfo, false);
 
         updateSummaryNotification(context, metaInfo, packageName, notification.getGroup());
     }
@@ -129,20 +128,69 @@ public class NotificationController {
         return channelId;
     }
 
+    @Nullable
     @RequiresApi(api = Build.VERSION_CODES.M)
-    private static void repostIfActive(String packageName, int notificationId) {
+    private static Notification repostIfChanged(
+            String packageName, int notificationId, Notification notification, boolean isSummary) {
+        if (isSummary || !Global.ConfigCenter().isRepostNotificationOnUpdate()) {
+            return null;
+        }
         String tag = getNotificationTag(packageName);
-        for (StatusBarNotification active : getNotificationManagerEx().getActiveNotifications(packageName)) {
-            if (active.getId() == notificationId && TextUtils.equals(active.getTag(), tag)) {
-                getNotificationManagerEx().cancel(packageName, tag, notificationId);
-                return;
+        StatusBarNotification[] actives = getNotificationManagerEx().getActiveNotifications(packageName);
+        if (actives == null) {
+            return null;
+        }
+        for (StatusBarNotification active : actives) {
+            if (active == null || active.getId() != notificationId
+                    || !TextUtils.equals(active.getTag(), tag)) {
+                continue;
             }
+            if (hasSameContent(active.getNotification(), notification)) {
+                return null;
+            }
+            Notification replaced = active.getNotification();
+            getNotificationManagerEx().cancel(packageName, tag, notificationId);
+            return replaced;
+        }
+        return null;
+    }
+
+    /** Android keeps an existing heads-up view on update, so a repost is the only way to show new content. */
+    private static boolean hasSameContent(Notification old, Notification current) {
+        Bundle oldExtras = NotificationCompat.getExtras(old);
+        Bundle currentExtras = NotificationCompat.getExtras(current);
+        if (oldExtras == null || currentExtras == null) {
+            return false;
+        }
+        return old.when == current.when
+                && TextUtils.equals(oldExtras.getCharSequence(NotificationCompat.EXTRA_TITLE),
+                        currentExtras.getCharSequence(NotificationCompat.EXTRA_TITLE))
+                && TextUtils.equals(oldExtras.getCharSequence(NotificationCompat.EXTRA_TEXT),
+                        currentExtras.getCharSequence(NotificationCompat.EXTRA_TEXT))
+                && messageCount(old) == messageCount(current);
+    }
+
+    private static int messageCount(Notification notification) {
+        NotificationCompat.MessagingStyle style =
+                NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(notification);
+        return style == null ? 0 : style.getMessages().size();
+    }
+
+    private static void restoreReplaced(String packageName, int notificationId, @Nullable Notification replaced) {
+        if (replaced == null) {
+            return;
+        }
+        try {
+            getNotificationManagerEx().notify(
+                    packageName, getNotificationTag(packageName), notificationId, replaced);
+        } catch (RuntimeException e) {
+            logger.e("Failed to restore the previous notification after a failed repost", e);
         }
     }
 
     private static Notification notify(
             Context context, int notificationId, String packageName,
-            NotificationCompat.Builder notificationBuilder, PushMetaInfo metaInfo) {
+            NotificationCompat.Builder notificationBuilder, PushMetaInfo metaInfo, boolean isSummary) {
         // Make the behavior consistent with official MIUI
         Bundle extras = new Bundle();
         extras.putString("target_package", packageName);
@@ -182,8 +230,14 @@ public class NotificationController {
 
         notificationBuilder.setAutoCancel(true);
         Notification notification = notificationBuilder.build();
-        getNotificationManagerEx().notify(
-                packageName, getNotificationTag(packageName), notificationId, notification);
+        Notification replaced = repostIfChanged(packageName, notificationId, notification, isSummary);
+        try {
+            getNotificationManagerEx().notify(
+                    packageName, getNotificationTag(packageName), notificationId, notification);
+        } catch (RuntimeException e) {
+            restoreReplaced(packageName, notificationId, replaced);
+            throw e;
+        }
         return notification;
     }
 
